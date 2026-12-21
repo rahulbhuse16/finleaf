@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: financial-tracker
+  profiles:
+    default: prod
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 10000
+      connection-init-sql: SET TIME ZONE 'UTC'
+  flyway:
+    enabled: true
+    clean-disabled: true
+    validate-on-migrate: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      jakarta.persistence.query.timeout: 10000
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints.web.exposure.include: health
+  endpoint.health.show-details: never
+app:
+  secret: ${JWT_SECRET}
+  access-seconds: ${JWT_ACCESS_TOKEN_EXPIRATION:600}
+  refresh-seconds: ${JWT_REFRESH_TOKEN_EXPIRATION:1209600}
+  origin: ${FRONTEND_URL}
+springdoc:
+  api-docs.enabled: false
+  swagger-ui.enabled: false

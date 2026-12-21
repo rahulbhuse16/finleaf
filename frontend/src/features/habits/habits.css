@@ -1,0 +1,88 @@
+.habits,.habit-modal { --green: #00775d; overflow-wrap: anywhere; font-size: 14px; }
+.h-heading,.h-actions,.h-detail,.h-progress > div,.h-time,.h-line,.h-icon,.habit-tabs,.h-legend,.h-legend span {
+  display: flex; align-items: center; gap: 10px;
+}
+.h-heading,.h-detail,.h-actions { justify-content: space-between; }
+.h-heading h2 { font-size: 22px; font-weight: 680; }
+.h-heading .primary { white-space: nowrap; }
+.h-progress { margin: 24px 0; background: #e2f5ec; padding: 21px 24px; border-radius: 16px; color: #0b5846; }
+.h-progress strong { font-size: 17px; }
+.h-progress span { margin-left: auto; font-size: 13px; }
+.h-progress p { font-size: 13px; color: #396357; }
+.habits progress { height: 8px; display: block; width: 100%; margin: 12px 0; border: none;
+  appearance: none; border-radius: 10px; background: #c8e2d9; accent-color: #00876b; overflow: hidden; }
+.habits progress::-webkit-progress-bar { background: #c8e2d9; }
+.habits progress::-webkit-progress-value { background: #00876b; border-radius: 8px; }
+.habit-tabs { margin: 16px 0 20px; border-bottom: 1px solid var(--line); gap: 24px; }
+.habit-tabs button { padding: 13px 0; color: #516961; font-weight: 580; border-bottom: 2px solid transparent; }
+.habit-tabs button[aria-pressed=true] { color: var(--green); border-bottom-color: currentColor; }
+.habit-tabs span { margin-left: 6px; font-size: 12px; border-radius: 6px; background: #e4eeeb; padding: 2px 6px; }
+.habit-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill,minmax(min(365px,100%),1fr)); }
+.habit-card { background: white; padding: 22px; border: 1px solid var(--line); border-radius: 17px;
+  box-shadow: 0 2px 5px #15382c04; display: flex; flex-direction: column; }
+.habit-card h3,.h-empty h3 { font-size: 19px; line-height: 1.25; margin: 12px 0 4px; }
+.cadence { padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 640; background: #e1f6ec; color: #00664c; }
+.cadence.WEEKLY { background: #eee9ff; color: #6549af; }
+.cadence.MONTHLY { background: #e5efff; color: #2e5fa5; }
+.h-time { gap: 4px; font-size: 12px; color: #5c706b; }
+.h-time.due { color: #96500e; font-weight: 620; }
+.h-icon { color: #516b64; width: 34px; height: 34px; border-radius: 9px; justify-content: center; flex-shrink: 0; }
+.h-icon:hover { background: #edf6f3; }
+.habit-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 22px 0 16px; color: #536c64; font-size: 12px; }
+.habit-stats strong { display: flex; align-items: center; gap: 4px; font-size: 20px; color: #193c34; }
+.recent { display: grid; grid-template-columns: repeat(14,1fr); gap: 4px; }
+.recent span { height: 12px; border-radius: 3px; }
+.period { background: #e3ebe8; color: #29463e; }
+.period.DONE { background: #078367; color: white; }
+.period.OPEN { background: #e3faf1; color: #00604b; box-shadow: inset 0 0 0 1px #209578; }
+.period.MISSED { background: #ffe2d8; color: #85361d; }
+.period.SKIPPED { background: #e5ebea; color: #526460; }
+.habit-card small { margin: 6px 0 16px; font-size: 12px; color: #587169; }
+.h-challenge { display: grid; align-items: center; grid-template-columns: auto 1fr auto; gap: 8px; font-size: 13px; margin: 6px 0 20px; }
+.h-challenge svg { color: #ae6a11; }
+.h-challenge strong { color: var(--green); }
+.h-challenge progress { grid-column: 1/-1; margin: 0; height: 5px; }
+.h-actions { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.h-actions .primary,.h-line { font-size: 14px; padding: 10px 14px; border-radius: 10px; font-weight: 570; gap: 7px; }
+.h-line { color: #24483e; background: white; border: 1px solid #ccddd7; }
+.h-line.checked { background: #e6f8f0; color: #00674e; border-color: transparent; }
+.h-empty { text-align: center; padding: 50px 18px; }
+.h-empty svg { margin: auto; color: var(--green); }
+dialog.habit-modal[open] { display: block; border: 0; border-radius: 20px; padding: 26px; margin: auto;
+  width: min(94vw,490px); height: fit-content; max-height: 91dvh; overflow: auto; overscroll-behavior: contain; }
+dialog.habit-modal.wide { width: min(94vw,630px); }
+.habit-modal .h-heading { margin-bottom: 16px; }
+.habit-modal .h-heading h2 { font-size: 20px; }
+.habit-modal .fields { gap: 15px; }
+.habit-modal .fields p { font-size: 13px; }
+.h-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.period-grid { display: grid; grid-template-columns: repeat(5,1fr); text-align: center; gap: 6px; }
+.period-grid.DAILY { grid-template-columns: repeat(7,1fr); }
+.period-grid span { font-size: 12px; color: #516962; }
+.period-grid button { border-radius: 7px; font-size: 13px; min-height: 36px; font-weight: 570; }
+.period-grid button[aria-pressed=true] { outline: 2px solid #134637; outline-offset: 1px; }
+.h-legend { margin: 15px 0; gap: 14px; flex-wrap: wrap; color: #49625b; font-size: 12px; }
+.h-legend span { gap: 5px; }
+.h-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.h-detail { background: #f4f8f7; border-radius: 10px; padding: 14px; flex-wrap: wrap; }
+.h-detail p,.h-chart p { font-size: 13px; }
+.h-chart { margin-top: 20px; }
+.h-chart h3 { font-size: 16px; }
+.habit-modal button:disabled { opacity: .52; cursor: default; }
+@media(max-width: 540px) {
+  .habit-card { padding: 16px; }
+  .habit-tabs { gap: 12px; font-size: 13px; }
+  .habit-tabs span { margin-left: 3px; padding: 2px 4px; }
+  .h-heading h2 { font-size: 19px; }
+  .h-heading .primary { padding: 10px 12px; font-size: 13px; gap: 4px; }
+  .h-heading { gap: 6px; }
+  .h-heading p,.habit-stats { font-size: 11px; }
+  .h-progress { padding: 16px; }
+  .h-progress span { display: none; }
+  .h-progress strong { font-size: 16px; }
+  .h-actions .primary,.h-line { padding: 10px; font-size: 13px; }
+  dialog.habit-modal[open] { padding: 18px; }
+  .h-icon { width: 30px; }
+  .period-grid:not(.DAILY) { grid-template-columns: repeat(4,1fr); }
+  .period-grid button { font-size: 12px; }
+}

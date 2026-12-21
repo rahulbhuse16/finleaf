@@ -1,0 +1,43 @@
+.wealth{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.w-head,.w-row,.w-kpis span,.w-update,.w-secondary,.w-key,.w-pie{display:flex;align-items:center;gap:9px}
+.w-head,.w-row{justify-content:space-between;flex-wrap:wrap}
+.w-head h2{font-weight:680;font-size:21px;letter-spacing:-.035em}
+.wealth p,.wealth small,.w-row small{display:block;color:#59706a;font-size:13px}
+.w-secondary,.w-head select{border:1px solid #d7e2dd;background:white;border-radius:10px;padding:10px 14px;font-weight:560}
+.w-kpis,.w-charts{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.w-charts{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.w-kpis article,.w-box,.w-tip{background:white;border:1px solid #dfe9e6;border-radius:18px;padding:22px;min-width:0}
+.w-kpis article:first-child{background:#075b4c;color:white;border-color:#075b4c}
+.w-kpis article:first-child small{color:#c8eee4}
+.w-kpis span{font-weight:560}
+.w-kpis strong{font-size:clamp(20px,2vw,32px);display:block;letter-spacing:-.04em;margin:12px 0 4px}
+.w-box h2,.w-tab{font-size:17px;font-weight:650}
+.w-head select,.w-tip{font-size:13px;padding:7px 9px}
+.w-box .w-head{margin-bottom:15px}
+.w-empty{padding:64px 10px;text-align:center}
+.w-pie{justify-content:space-evenly;flex-wrap:wrap}
+.w-pie>div:last-child{flex:1;min-width:min(180px,100%)}
+.w-key{padding:6px 0;font-size:13px}
+.w-key i{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.w-key b{margin-left:auto}
+.w-row{border-top:1px solid #e3ece9;padding:13px 0}
+.w-row>span{flex:1;min-width:100px;font-weight:580}
+.w-row small{font-weight:430}
+.wealth a,.w-update,.wealth summary,.w-tab[aria-pressed=true]{color:#00775d;font-weight:620}
+.w-tab{color:#637771;border-bottom:2px solid transparent;padding:6px 0}
+.w-tab[aria-pressed=true]{border-color:currentColor}
+.wealth summary{cursor:pointer;margin-top:8px;font-size:13px}
+.wealth a,.w-update{font-size:13px;margin:0 8px}
+.wealth input{accent-color:#00775d}
+@media(max-width:1100px){.w-charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.w-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.w-kpis article:first-child{grid-column:1/-1}
+.w-kpis article,.w-box{padding:15px}
+.w-kpis strong{font-size:18px}
+.w-kpis article:first-child strong{font-size:27px}
+.w-kpis span{font-size:13px}
+.w-row>div{width:100%;justify-content:flex-end}
+.wealth .primary,.w-secondary{padding:11px 13px;font-size:13px}
+.wealth{gap:13px}
+}

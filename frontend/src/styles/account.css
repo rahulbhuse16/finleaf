@@ -1,0 +1,42 @@
+.auth { display: grid; min-height: 100dvh; grid-template-columns: 46% 1fr; background: white; }
+.intro {
+  padding: 7vh 12% 0; background: #e0f5ec url('/hills.svg') right bottom / auto min(39vh, 35vw) no-repeat;
+  color: #103e33; font-size: 26px; font-weight: 720; letter-spacing: -.05em;
+}
+.intro h2 { margin: 12vh 0 20px; font-size: clamp(36px,4vw,70px); line-height: 1.08; letter-spacing: -.055em; }
+.intro p { color: #365e53; font-weight: 440; font-size: 17px; max-width: 330px; letter-spacing: normal; margin-bottom: 34vh; }
+.auth-body { display: grid; justify-items: center; align-items: center; padding: 40px 7%; }
+.auth-body form { width: min(400px,100%); }
+.auth h1 { font-size: clamp(28px,3vw,36px); letter-spacing: -.05em; margin-bottom: 5px; }
+.fields { display: grid; gap: 21px; min-width: 0; grid-template-columns: minmax(0,1fr); }
+.fields h2 { font-size: 21px; margin-bottom: 6px; }
+.fields label { font-size: 14px; font-weight: 550; display: block; }
+.fields input:not([type=checkbox]), .fields select {
+  display: block; width: 100%; min-width: 0; font-size: 16px; font-weight: 420; height: 47px;
+  padding: 0 13px; border-radius: 9px; border: 1px solid #c9d6d3; background: white; margin-top: 8px;
+}
+.fields input[type=checkbox] { accent-color: var(--accent); vertical-align: middle; margin-right: 6px; width: 17px; height: 17px; }
+.fields .relative input:not([type=checkbox]) { padding-right: 46px; }
+.fields a { color: var(--accent); font-weight: 640; }
+.eye { position: absolute; right: 0; top: 0; height: 100%; padding: 0 14px; color: #56716a; }
+.invalid:not(:empty) { display: block; color: #a52a32; font-size: 13px; font-weight: 500; margin-top: 6px; }
+.primary {
+  background: #00775d; color: white; border-radius: 10px; font-weight: 600; padding: 13px 22px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 15px;
+}
+.primary:hover { background: #005f4a; color: white; }
+.primary:disabled { opacity: .6; cursor: default; }
+.avatar { background: #def6ec; color: #00664e; border-radius: 50%; width: 36px; height: 36px; font-size: 13px; font-weight: 700; }
+.account-pop { position: absolute; right: 0; top: 46px; z-index: 5; width: 238px; padding: 17px; background: white;
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px #123f3021; }
+.account-pop :is(button,a) { display: flex; gap: 10px; align-items: center; margin-top: 16px; font-size: 14px; }
+.account-pop a:hover { color: var(--accent); }
+@media(max-width: 800px) {
+  .auth { display: block; }
+  .intro { padding: 28px 7% 56px; background-size: auto 105px; }
+  .intro :is(h2,p) { display: none; }
+}
+@media(max-width: 540px) {
+  .health { display: none; }
+  header .relative { margin-left: auto; }
+}

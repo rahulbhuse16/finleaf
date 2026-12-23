@@ -33,7 +33,7 @@ export default function AuthPage({ create = false }: { create?: boolean }) {
         try { await signIn(create ? 'register' : 'login', values) }
         catch (error) { setFailure(message(error)) }
       })}>
-        <div><h1>{create ? 'Create your account' : 'Welcome back'}</h1>
+        <div><Link to="/" className="mb-5 inline-flex items-center gap-2 text-sm"><img src="/leaf.svg" width="22" alt="" />Finleaf home</Link><h1>{create ? 'Create your account' : 'Welcome back'}</h1>
           <p>{create ? 'Set up your personal Finleaf workspace.' : 'Sign in to your Finleaf workspace.'}</p>
         </div>
         {create && <label>Full name<input {...register('name')} autoComplete="name" placeholder="Your name" />

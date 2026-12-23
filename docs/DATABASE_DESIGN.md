@@ -6,7 +6,7 @@ V1 creates only tracker and revokes public privileges on that schema. Flyway rec
 
 The users table stores a normalized unique email, BCrypt digest, role and account status. user_profiles shares its owner's UUID primary key and stores name, ISO currency, IANA zone, NUMERIC(19,2) target and reminder and notification choices. refresh_tokens uses one UUID per session, a unique SHA-256 digest, an absolute expiry, and rotation and revocation timestamps. Conditional updates replace the digest in place. user_activity_logs records registration, login, preferences, password changes and status transitions. V3 adds the first financial tables.
 
-## Identity, ledger, habits, goals, wealth and proposed later relationships
+## Identity, ledger, habits, goals, wealth and support relationships
 
 ```mermaid
 erDiagram
@@ -66,3 +66,9 @@ V6__wealth.sql adds assets and liabilities with profile currency references, non
 ## Phase 7 reporting
 
 The dashboard is read-only and requires no new migration. It uses V1–V6, including the ledger_dates index, ledger and account_funds views, assets, liabilities, wealth_snapshots, habit events and goal allocations. Monthly grouping supplies zero cash flows when no entries were recorded. Snapshot history never fills gaps with invented valuations.
+
+## V7 notifications and feedback
+
+V7__notifications_and_feedback.sql adds a nonnegative spending_limit to user_profiles, defaulting to zero. Notifications use a unique owner and event key, an owner history index and a partial unread index. User_feedback stores a unique submission key per user, a revision number and the last reviewing administrator. Queue and owner indexes support paginated reads. All times are timestamptz.
+
+The account_alert trigger inserts notices from selected account activity records in the originating transaction. The active_habit_periods and goal_progress views derive completion and funding from recorded events. Alert_profiles and pending_alerts select eligible local-date events for scheduled delivery. No snapshot table duplicates member financial details for administrators.

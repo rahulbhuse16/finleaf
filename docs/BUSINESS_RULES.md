@@ -19,7 +19,7 @@ Saved equals contributions less withdrawals. Progress equals 100 × saved / posi
 
 Use local days, Monday-start weeks and calendar months. Exclude periods before creation, wholly paused periods and periods after archival. Count one completion per eligible period. Current streak allows an unfinished open period. A missed closed period breaks it. Longest streak is the maximum run. Rate equals completed / eligible periods, unavailable when none qualify.
 
-## Planned admin metrics
+## Admin metrics
 
 Count registered, active-status and suspended accounts separately. New registrations use creation time in the reporting window. Daily and monthly active users count distinct users with meaningful recorded actions in the UTC day or month, excluding health and background requests. Engagement is monthly active users divided by registered users at month end. Count active habits by status and average eligible completion ratios across habits. Count completed goals and average capped saved-to-target ratios across non-archived goals. Count monthly ledger submissions and unresolved feedback. Use aggregate queries and omit personal balances.
 
@@ -39,7 +39,7 @@ Count registered, active-status and suspended accounts separately. New registrat
 - An unfinished current period counts toward the completion denominator. It breaks the current run only after closing. Rate is rounded to one decimal. No eligible periods display a dash.
 - A streak challenge is achieved when the longest run reaches its target. Changing the target uses the existing history. Undoing a check-in can change achievement. The summary counts achievements among active habits.
 - Matching ledger rows must be created after habit creation, within the applicable dates, and outside pauses. The EXPENSE and INCOME rules accept any entry of their type. TRANSFER checks the destination and amount per transfer. Editing or removing a ledger row can revise past linked history, even for archived habits. A manual entry wins over a linked entry. Undoing the manual entry reveals any qualifying transaction.
-- Reminders become due when the selected local time is reached on an active day. They remain due until completion or a period change. This phase provides in-app reminders only. Central notification history remains planned.
+- Reminders become due when the selected local time is reached on an active day. They remain due until completion or a period change. This phase provides in-app reminders only. Phase 8 also stores notification history.
 
 ## Phase 5 decisions
 
@@ -60,3 +60,22 @@ Creating assets or liabilities locks currency even after archive. Empty profiles
 - Available cash sums balances after goal reservations. Net worth includes the entire account balance once. Total investments include fixed deposits, mutual funds, stocks, gold and real estate.
 - Selected-month insights use recorded spending and compare against the full previous month when both have expenses. A partial current month can change. The monthly savings target applies to the current month only. Other observations use current streaks, open goal progress, overdue dates and the last prior-month wealth snapshot.
 - Habits count completion in the active day, week or month. Only eligible days of currently active daily habits contribute to the calendar. Pending tasks appear first, prioritizing reminders. Active goals exclude reached and archived goals and sort by deadline.
+
+
+## Phase 8 KPI definitions
+
+- Registered members include all USER accounts, including suspended members. ADMIN accounts are excluded. Active and suspended account counts use current status. New registrations count current members by UTC creation month.
+- Daily and monthly active members are distinct members with recorded actions in the UTC day or calendar month. Financial writes, habit actions, profile changes, password changes and feedback submissions count. Registration, login, status changes, administrative review, page views and background work do not count.
+- Engagement is monthly active members divided by members registered through that month, times 100. The latest period is month to date. Reports use the current membership role, so later role changes can affect earlier counts.
+- Monthly transactions count creation events, including transfers and subsequently removed entries. Edits and deletions do not count as new submissions.
+- Active habits count ACTIVE habits. For each active habit, divide completed periods by eligible periods from start through the local current period. Exclude fully paused periods without an event. Average valid ratios with equal weight.
+- Goals count non-archived goals. Completed goals have saved at least the target. Average goal funding is the mean of saved divided by target capped at 100% per goal. Rates with no denominator display a dash.
+- Open requests count PENDING and IN_PROGRESS feedback and complaints across the queue.
+
+## Notification rules
+
+- Notifications must be enabled for new messages. Habit and deadline alerts also require reminders. Prior messages remain readable when preferences change. Scheduled processing evaluates the latest state, so an eligible alert may arrive after re-enabling notifications.
+- An active habit can receive one reminder per due, unfinished period. A challenge receives one notice per challenge ID and target when a qualifying streak has occurred.
+- Goals trigger the highest observed 25%, 50% or 75% milestone, one completion per goal and one reminder per deadline within seven local days including today. A withdrawal does not resend a lower milestone after a higher one. The scheduler can miss short-lived changes between scans.
+- A previous calendar month with income or expenses produces a summary. Current expenses above a positive spending limit trigger one alert per month. With zero configured, expenses must exceed 125% of a positive previous-month total. Transfers are excluded. Published notices preserve the amounts seen at delivery.
+- Account notices cover registration, password change, suspension, activation and feedback status changes. Notices are in-app only.

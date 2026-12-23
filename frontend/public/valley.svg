@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 420" preserveAspectRatio="none">
+ <defs>
+  <g id="fir"><path d="M0 0l-13 45h6l-13 32H-3v16h6V77h17L7 45h6z"/></g>
+  <g id="forest"><use href="#fir" transform="translate(0 30) scale(.65)"/><use href="#fir" x="24"/><use href="#fir" transform="translate(45 12) scale(.85)"/><use href="#fir" transform="translate(64 37) scale(.6)"/></g>
+ </defs>
+ <circle cx="1290" cy="143" r="116" fill="#ffdf92"/>
+ <path fill="#d4ecdb" d="M0 275Q179 344 374 298T705 254L932 147 1140 209 1350 112 1500 63V420H0Z"/>
+ <path fill="#b0e1c9" d="M0 228Q175 311 365 342Q600 361 833 247T1124 204Q1302 273 1500 123V420H0Z"/>
+ <path fill="#85ceb1" d="M0 280Q212 397 402 367C742 333 831 203 1086 240S1310 189 1500 165V420H0Z"/>
+ <g fill="#54b39a"><use href="#forest" transform="translate(1387 146) scale(.77)"/><use href="#forest" transform="translate(1452 91) scale(1.2)"/><use href="#forest" transform="translate(815 241) scale(.67)"/></g>
+ <path fill="#51b298" d="M0 336C325 456 523 357 783 307S1168 299 1500 179V420H0Z"/>
+ <path fill="#bbe4a7" d="M0 303C194 311 297 425 607 379S934 311 1142 318S1378 287 1500 252V420H0Z"/>
+ <path fill="#85c987" d="M0 317Q185 340 312 390Q475 426 775 363T1198 342Q1398 367 1500 322V420H0Z"/>
+ <path fill="#34977c" d="M0 365Q126 330 353 409Q462 432 705 395T1140 368L1500 254V420H0Z"/>
+ <g fill="#11735f"><use href="#forest" transform="translate(1320 239) scale(.91)"/><use href="#forest" transform="translate(1393 158) scale(1.55)"/><use href="#forest" transform="translate(13 274) scale(1.1)"/><use href="#forest" transform="translate(91 320) scale(.65)"/></g>
+ <path fill="#116957" d="M0 347Q169 386 242 420H827Q1042 390 1271 336T1500 270V420H0Z"/>
+ <path fill="#074d44" d="M1104 420Q1367 387 1500 307V420Z"/>
+ <path d="M1380 56q10-5 17 4q1-11 14-14m-69-12q10-3 14 5q2-10 12-10m-22 54q7-2 11 4q2-9 10-9" stroke="#40776b" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

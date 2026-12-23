@@ -1,4 +1,4 @@
-# API through Phase 7
+# API through Phase 8
 
 Set the client base URL to the service origin. Paths below are relative to /api/v1. Use JSON. Every write requires Origin matching FRONTEND_URL exactly and X-Finleaf set to 1. Send cookies with credentials for session operations. For protected routes use Authorization with the Bearer scheme and the current access token.
 
@@ -14,7 +14,7 @@ Set the client base URL to the service origin. Paths below are relative to /api/
 | PATCH /users/me/password | Bearer, currentPassword and newPassword | 204, all sessions revoked |
 | PATCH /admin/users/{id}/status | ADMIN bearer, status ACTIVE or SUSPENDED | 204, self-change forbidden |
 
-A session returns accessToken, expiresIn in seconds and user. The refresh secret only travels in the HttpOnly finleaf_refresh cookie scoped to /api/v1/auth. The profile contains read-only id, email, currencyLocked and role plus editable name, timezone, currency, monthlyTarget, reminders and notifications. Submit monthlyTarget as a decimal string with at most 17 integer digits and two fractional digits. Use IANA zones and ISO 4217 currency codes. Profile edits replace all editable fields together.
+A session returns accessToken, expiresIn in seconds and user. The refresh secret only travels in the HttpOnly finleaf_refresh cookie scoped to /api/v1/auth. The profile contains read-only id, email, currencyLocked and role plus editable name, timezone, currency, monthlyTarget, spendingLimit, reminders and notifications. Submit monthlyTarget and spendingLimit each as a decimal string with at most 17 integer digits and two fractional digits. Use IANA zones and ISO 4217 currency codes. Profile edits replace all editable fields together.
 
 New passwords require at least 12 characters and no more than 72 UTF-8 bytes. Names are limited to 80 characters. Registration does not accept a supplied role. Default preferences are INR, Asia/Kolkata, zero target and both notification choices enabled.
 
@@ -133,3 +133,29 @@ All four read operations require a bearer token. The server selects the owner fr
 | /dashboard/insights | Rule-based observations with topic and text. An empty array indicates insufficient evidence |
 
 Summary embeds all three breakdowns. Recent contains the latest five entries in the month. Balances contains current availableCash, reserved, investments and netWorth. WealthChange is an absolute change since the last snapshot of the previous month, or null. GET /wealth/history supplies chart points separately. Habit and goal totals count all active records. Preview lists show up to five habits and three goals. Calendar provides completed and eligible counts by date for the past 14 days.
+
+## Notifications, feedback and administration
+
+All routes below are relative to /api/v1. Use a bearer token plus the existing origin and X-Finleaf headers for writes. Paginated lists return items, total, page, size and totalPages. Page numbers start at zero and size ranges from 1 to 100. The profile update accepts an optional nonnegative spendingLimit with up to 17 integer and two fractional digits. Omission retains the old limit.
+
+| Route | Input and response |
+| --- | --- |
+| GET /notifications | Owner inbox, newest first. Default size 8. Items contain id, kind, title, message, createdAt and nullable readAt |
+| GET /notifications/unread-count | Object containing count |
+| PATCH /notifications/{id}/read | 204. Repeated calls preserve the first read timestamp. Foreign IDs return 404 |
+| PATCH /notifications/read-all | 204. Marks all unread messages for this owner across all pages |
+| POST /feedback | UUID Idempotency-Key header. Send kind FEEDBACK or COMPLAINT, subject 1–120 and message 1–2000 characters. Returns 201 with ticket. Conflicting key reuse returns 409 |
+| GET /feedback/me | Owner requests, newest first. Default size 5 |
+| GET /admin/dashboard | Current population, account statuses, active habits, habitRate, completedGoals, goals, goalRate, dailyActive and pendingFeedback |
+| GET /admin/analytics | Six ascending UTC months with registered, registrations, monthlyActive, engagement and transactions |
+| GET /admin/users | Filter by search over name or email and optional status ACTIVE or SUSPENDED. Default size 10 |
+| GET /admin/users/{id} | id, name, email, role, status, createdAt and nullable lastLogin for a member |
+| PATCH /admin/users/{id}/status | Send status ACTIVE or SUSPENDED. Returns 204. Changing your own account or an administrator is forbidden |
+| GET /admin/feedback | Optional kind and status filters. Default size 10. No submitter contact or financial records |
+| PATCH /admin/feedback/{id}/status | Send current version and status PENDING, IN_PROGRESS or RESOLVED. Returns updated ticket. Stale versions return 409 |
+
+Tickets contain id, kind, subject, message, status, version, createdAt and updatedAt. Anonymous access returns 401. Authenticated non-admins receive 403 on admin routes. Invalid page bounds return 400.
+
+## Production browser routing
+
+With VITE_API_BASE_URL unset, the production client calls /api/v1 and /actuator/health on its own origin. Configure the two proxy destinations in [Deployment](DEPLOYMENT.md). Keep these paths out of the SPA fallback. An anonymous refresh should return 401 when the service is healthy. The initial session request allows 240 seconds for startup. Normal requests allow 12 seconds.

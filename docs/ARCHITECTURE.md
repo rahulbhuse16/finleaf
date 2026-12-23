@@ -45,3 +45,15 @@ WealthController derives ownership from the authenticated subject. WealthService
 DashboardController delegates to DashboardService inside a read-only repeatable-read transaction. DashboardStore aggregates six months with one bounded ledger query using the existing owner/date index. Spending groups, balances and recent rows are projected in SQL. Goal and habit services load related data in batches. No individual request per habit, category or goal is required.
 
 The lazy-loaded Overview route fetches a combined summary and prefetches the existing monthly wealth history concurrently. The chart shares its cache with Wealth Analytics. Query keys scope data by user and reporting options. Ledger, wealth, goal, habit and profile mutations invalidate relevant cached reads. While open, the overview refreshes its summary every minute and shows due habits from the same result. Month selection survives browser back navigation through the URL.
+
+## Phase 8 access and notifications
+
+WebSecurity requires ADMIN on /api/v1/admin/**. The React route and sidebar also check the session role. The existing identity service locks the target member, rejects self-changes and changes to other admins, revokes all sessions on suspension and records status changes. Reactivation requires a fresh sign-in. Public registration still creates only USER accounts.
+
+Inbox and FeedbackService scope member requests to the authenticated ID. Read timestamps and feedback versions protect repeated updates. AdminStore uses SQL projections for user search and aggregate metrics. Feedback reviews store the reviewer ID. The queue displays supplied subject and message without attaching financial data. Six-month usage CSV export is built from aggregate numbers only.
+
+HabitReminderJob marks due periods every 30 seconds. NotificationJob runs on a fixed delay of 60 seconds by default, inserts at most ten batches of 500 notices per invocation and skips duplicate owner/event keys. The UI polls unread counts every 30 seconds while signed in. Delivery is asynchronous. Eligible habit period evaluation expands historical dates in PostgreSQL and can be expensive for long histories.
+
+## Hosted request path
+
+The browser uses the Vercel application origin. Vercel forwards /api/v1/* and /actuator/health over HTTPS to the Render Docker service. The API checks the original frontend origin for writes. This keeps the strict refresh cookie scoped to the frontend host and its authentication path. Neither PostgreSQL credentials nor signing secrets belong in Vite configuration. Render connects to PostgreSQL using the internal Singapore hostname.

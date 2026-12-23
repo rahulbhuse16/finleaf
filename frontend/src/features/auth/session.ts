@@ -44,7 +44,8 @@ async function serialize(task: () => Promise<void>): Promise<void> {
 export function restore() {
   if (!renewal) renewal = serialize(async () => {
     try {
-      const { data } = await api.post<Session>('/auth/refresh')
+      const { data } = await api.post<Session>('/auth/refresh', undefined, { timeout: 240000 })
+      if (!data?.user?.id || !data.accessToken) throw new Error('Invalid session response')
       if (current && current.user.id !== data.user.id) {
         commit(null)
         throw Error('Account changed')
@@ -89,5 +90,3 @@ api.interceptors.response.use(undefined, async error => {
   if (current?.user.id !== owner) throw error
   return api.request(Object.assign(config, { retried: true }))
 })
-
-

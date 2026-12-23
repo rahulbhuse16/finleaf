@@ -161,3 +161,44 @@ Desktop, tablet and mobile browser review covered category expansion, balances, 
 The dashboard uses calendar months. Custom ranges are available in Transactions. Habit calculations still process historical events, and no large-account performance benchmark, Docker run or public deployment was performed. Flyway warns that PostgreSQL 18.6 is beyond its tested range. Vite reported dependency annotation warnings.
 
 Phase 8 — Notifications and Admin Panel is pending approval.
+
+# Phase 8 — Notifications and Admin Panel
+
+Version 0.8.0 adds the bell inbox, unread badges, read actions, preference controls, an optional spending threshold, eight notification types, feedback and complaint tracking, member access controls, aggregate KPIs and six-month usage exports.
+
+## Changes
+
+- Created V7__notifications_and_feedback.sql, PageResult.java, Inbox.java, NotificationController.java, NotificationJob.java, Feedback.java, FeedbackService.java, FeedbackController.java, Admin.java, AdminStore.java and AdminController.java.
+- Added frontend features/notifications with Inbox.tsx, Feedback.tsx, shared.tsx and community.css, plus features/admin with Admin.tsx and Reports.tsx.
+- Updated pom.xml, WebSecurity.java, Identity.java, IdentityStore.java, IdentityService.java, frontend package manifests, App.tsx, Shell.tsx, session.ts, Settings.tsx, README and the API, business rules, database, architecture, deployment and progress guides.
+- Added four notification, two member feedback and six administrator operations. Retained and hardened the existing member status endpoint. V7 adds two tables, a preference column, supporting views, indexes and account notice trigger. Unique keys protect retries and scheduled delivery. Admin reporting aggregates in PostgreSQL.
+
+## Build and manual verification
+
+Java 21 compilation, executable Spring Boot packaging, TypeScript and Vite production bundling succeeded. Flyway applied V7 on the existing database and all seven migrations on a fresh isolated local database. After an interrupted local session, PostgreSQL completed automatic recovery. The API validated all seven migrations and returned UP after restart.
+
+Manual API checks covered all eight notice types, pagination, read-all, disabled notifications, duplicate feedback retries, stale feedback updates (409), foreign notification IDs (404), member access to admin endpoints (403) and self-suspension prevention (403). Repeated scheduled processing showed no duplicate event keys. The initial sample showed one registered member, one monthly active member, ten ledger submissions, three active habits and 23% average goal funding across two goals.
+
+Desktop and mobile browser review covered individual read status, feedback submission, member search, suspension confirmation, reactivation and complaint resolution. The prior session returned 401 after reactivation. Fresh sign-in displayed the resolution. Temporary review accounts were disabled and temporary admin roles removed in the separate review database. The primary preview has no provisioned administrator.
+
+## Limits
+
+No hosted deployment, load benchmark, container run or downloaded CSV inspection. Notifications are in-app and polling introduces delay. Scheduled scans can skip intermediate milestones between runs. Flyway warns that PostgreSQL 18.6 exceeds its tested range. Vite emitted dependency annotation warnings. No automated tests were created or run.
+
+Phase 9 was approved and is recorded below.
+
+# Phase 9 — Final integration and deployment
+
+Published [Finleaf](https://finleaf-habits.vercel.app) on Vercel Hobby and Render Free on December 22, 2026. Render built the existing public backend at 7a78347d60429e67785629751651de73c575ca60. GitHub is unchanged. The frontend build uses the local release files in this archive.
+
+- Updated AuthProvider, session restoration, API origin selection and Vercel routing and headers. Updated the README, deployment guide and API notes. No additional endpoints or migrations.
+- Built the production frontend and Java 21 Docker image. Ran as UID 10001 with 512 MiB and PostgreSQL 17. Flyway applied V1 through V7. Health returned UP.
+- A disposable registration received USER and a Secure, HttpOnly, SameSite=Strict refresh cookie. The database recorded rotation and revocation. Member access to administration, an untrusted write origin and production API docs returned 403.
+- A repeated income request with the same key produced one record. Income 2500.75 less expenses 200.15 gave savings 2300.60 (92.00%). An internal transfer left the total unchanged. Reserving 500 for a 2000 goal gave 25% progress and 2850.85 available. The linked habit received credit. Assets 4001 less debt 101 gave net worth 3900 in the dashboard and snapshot.
+- Render applied all seven migrations to PostgreSQL 17. The direct and proxied health endpoints returned 200 UP. Vercel forwards API and health requests to the verified Render host. Session restoration allows 240 seconds because the first boot took nearly three minutes. Upstream timeouts may still require a retry.
+- In the live browser /dashboard redirected to /login and Create an account opened /register. An anonymous refresh and dashboard summary returned 401. An empty registration returned 400. An untrusted origin returned 403. Logout returned 204 with a Secure, HttpOnly, SameSite=Strict cookie deletion and no-store. Successful account creation and signed-in activity were checked locally only to keep hosted analytics free of synthetic accounts.
+- The hosted database expires January 21, 2027. The owner retained the default external network rule. No hosted administrator was provisioned. Export data before expiry. See [Deployment](DEPLOYMENT.md) for recovery and provisioning.
+
+## Public homepage
+
+The root route loads without an API call. The new Home component, responsive styles and valley illustration introduce spending, habits, goals and wealth. The interactive preview uses illustrative amounts only. Get started free and Sign in lead to the existing registration and login routes. Account pages still use the session provider and role checks. No API or migration changes.
